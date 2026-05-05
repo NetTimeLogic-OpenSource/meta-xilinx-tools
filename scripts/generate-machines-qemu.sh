@@ -5,9 +5,6 @@ XSCT_VERSION=2025.2
 ### The following table controls the automatic generated of the machine .conf files (lines start with #M#)
 ### Machine               Board Template                     PRE                                                                 POST
 #M# qemu-microblazeel     kcu105                             none                                                                SERIAL_CONSOLES = \"115200;ttyUL0 115200;ttyUL1\"\\n\\nQB_MEM = \"-m 2G\"\\nQEMU_HW_SERIAL = \"\"\\n
-#M# qemu-versal           versal-vck190-reva-x-ebm-01-reva   MACHINE_FEATURES\ +=\ \"vdu\"\\n                                    SERIAL_CONSOLES = \"115200;ttyAMA0 115200;ttyAMA1\"\\n\\nQB_MEM = \"-m 8G\"\\nQEMU_HW_DTB_PS = \"\${QEMU_HW_DTB_PATH}/board-versal-ps-vck190-alt.dtb\"\\nQEMU_HW_DTB_PMC = \"${QEMU_HW_DTB_PATH}/board-versal-pmc-virt-alt.dtb\"\\nQEMU_HW_SERIAL = \"\"\\n
-#M# qemu-versal-net       versal-net-vn-p-b2197-00-reva      none                                                                SERIAL_CONSOLES = \"115200;ttyAMA0 115200;ttyAMA1\"\\n\\nQB_MEM = \"-m 8G\"\\nQEMU_HW_DTB_PS = \"\${QEMU_HW_DTB_PATH}/board-versal-net-psx-spp-1.4-alt.dtb\"\\nQEMU_HW_DTB_PMC = \"${QEMU_HW_DTB_PATH}/board-versal-pmx-virt-alt.dtb\"\\nQEMU_HW_SERIAL = \"\"\\n
-#M# qemu-zynq7            zc702                              none                                                                SERIAL_CONSOLES = \"115200;ttyPS0 115200;ttyPS1\"\\n\\nQB_MEM = \"-m 1024\"\\nQEMU_HW_SERIAL = \"\"\\n
 #M# qemu-zynqmp           zcu102-rev1.0                      MACHINE_FEATURES\ +=\ \"vcu\"\\nMACHINE_FEATURES\ +=\ \"rfsoc\"\\n  SERIAL_CONSOLES = \"115200;ttyPS0 115200;ttyPS1\"\\n\\nQB_MEM = \"-m 4G\"\\nQEMU_HW_DTB_PS = \"\${QEMU_HW_DTB_PATH}/zcu102-arm.dtb\"\\nQEMU_HW_DTB_PMU = \"${QEMU_HW_DTB_PATH}/zynqmp-pmu.dtb\"\\nQEMU_HW_SERIAL = \"\"\\n
 
 this=$(realpath $0)
@@ -38,9 +35,6 @@ while read mach_id mach_url; do
 
   case ${mach_id} in
     kcu105-microblazeel) mach_id="qemu-microblazeel" ;;
-    vck190-versal)       mach_id="qemu-versal" ;;
-    versal-net-generic)  mach_id="qemu-versal-net" ;;
-    zc702-zynq7)         mach_id="qemu-zynq7" ;;
     zcu102-zynqmp)       mach_id="qemu-zynqmp" ;;
     *) continue ;;
   esac
